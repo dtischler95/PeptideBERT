@@ -7,6 +7,7 @@ import shutil
 from data.dataloader import load_data
 from model.network import create_model, cri_opt_sch
 from model.utils import train, validate, test
+from leakage_finder import check_data_loader_for_leakage
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 print(f'Device: {device}\n')
@@ -52,6 +53,8 @@ config['device'] = device
 
 train_data_loader, val_data_loader, test_data_loader = load_data(config)
 config['sch']['steps'] = len(train_data_loader)
+
+check_data_loader_for_leakage(train_data_loader, val_data_loader, test_data_loader)
 
 model = create_model(config)
 criterion, optimizer, scheduler = cri_opt_sch(config, model)

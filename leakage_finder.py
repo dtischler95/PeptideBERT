@@ -33,9 +33,9 @@ def check_data_loader_for_leakage(train_data_loader: PeptideBERTDataset or None,
                           test_data_loader.dataset.input_ids] if test_data_loader is not None else []
 
     else:
-        train_sequences = train_data_loader.dataset.input_ids if train_data_loader is not None else []
-        val_sequences = val_data_loader.dataset.input_ids if val_data_loader is not None else []
-        test_sequences = test_data_loader.dataset.input_ids if test_data_loader is not None else []
+        train_sequences = [tuple(row) for row in train_data_loader.dataset.input_ids] if train_data_loader is not None else []
+        val_sequences = [tuple(row) for row in val_data_loader.dataset.input_ids] if val_data_loader is not None else []
+        test_sequences = [tuple(row) for row in test_data_loader.dataset.input_ids] if test_data_loader is not None else []
 
     train_val_leakage = set(train_sequences) & set(val_sequences)
     train_test_leakage = set(train_sequences) & set(test_sequences)
